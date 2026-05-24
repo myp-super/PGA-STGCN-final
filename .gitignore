@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Generated data files
+data/*.npz
+data/*.npy
+data/*.h5
+data/*.hdf5
+data/*.mat
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Results (all generated outputs)
+results/*
+!results/.gitkeep
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# LaTeX artifacts
+*.aux
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
