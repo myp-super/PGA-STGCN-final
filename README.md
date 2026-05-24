@@ -33,47 +33,13 @@ PGA-STGCN addresses both through three core innovations:
 
 ## Model Architecture
 
-```
-Input (N, 2, T, V)
-    │
-    ▼
-┌──────────────────────────┐
-│  Gated Multi-Modal Fusion │  ◄── Contextual gating: [H_norm, X_norm] → 1×1 Conv → Sigmoid
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN Block 1 (32 ch)  │  ◄── GraphConv (fixed topology) + TCN + SE Block + Residual
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN Block 2 (64 ch)  │
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN Block 3 (64 ch)  │
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│   Temporal Attention      │  ◄── Learn per-time-step importance weights
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│   Output Head (1×1 Conv)  │
-└──────────────────────────┘
-    │
-    ▼
-Prediction (N, V)
-```
+<p align="center">
+  <img src="assets/framework.png" alt="PGA-STGCN Framework" width="100%">
+</p>
 
-- **N**: Batch size
-- **T**: History window (3 preceding stations)
-- **V**: Number of carriages (6)
-- **2**: Input channels (passenger count + optical flow intensity)
+The PGA-STGCN pipeline consists of: (1) **Gated Multi-Modal Fusion** — contextual gating via [H_norm, X_norm] → 1×1 Conv → Sigmoid; (2) three **ST-GCN Blocks** with GraphConv (fixed chain topology), temporal convolution, SE channel attention, and residual connections; (3) **Temporal Attention** that learns per-time-step importance weights; and (4) an **Output Head** (1×1 Conv) producing the final per-carriage prediction.
+
+- **N**: Batch size  ·  **T**: History window (3 preceding stations)  ·  **V**: Number of carriages (6)  ·  **2**: Input channels (passenger count + optical flow intensity)
 
 ## Key Features
 
@@ -371,47 +337,13 @@ PGA-STGCN 通过三项核心创新解决上述问题：
 
 ## 模型架构
 
-```
-输入 (N, 2, T, V)
-    │
-    ▼
-┌──────────────────────────┐
-│  门控多模态融合             │  ◄── 上下文门控: [H_norm, X_norm] → 1×1 Conv → Sigmoid
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN 模块1 (32通道)    │  ◄── 图卷积(固定拓扑) + 时间卷积 + SE模块 + 残差连接
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN 模块2 (64通道)    │
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  ST-GCN 模块3 (64通道)    │
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  时间注意力机制             │  ◄── 学习每个时间步的重要性权重
-└──────────────────────────┘
-    │
-    ▼
-┌──────────────────────────┐
-│  输出头 (1×1 Conv)        │
-└──────────────────────────┘
-    │
-    ▼
-预测结果 (N, V)
-```
+<p align="center">
+  <img src="assets/framework.png" alt="PGA-STGCN 网络框架" width="100%">
+</p>
 
-- **N**：批次大小
-- **T**：历史窗口（前3个站点）
-- **V**：车厢数量（6节编组）
-- **2**：输入通道（乘客计数 + 光流强度）
+PGA-STGCN 流水线包含：(1) **门控多模态融合** — 通过 [H_norm, X_norm] → 1×1 Conv → Sigmoid 实现上下文门控；(2) 三个 **ST-GCN 模块**，含图卷积（固定链式拓扑）、时间卷积、SE 通道注意力和残差连接；(3) **时间注意力机制**，学习每个时间步的重要性权重；(4) **输出头**（1×1 Conv），生成最终逐车厢预测。
+
+- **N**：批次大小  ·  **T**：历史窗口（前3个站点）  ·  **V**：车厢数量（6节编组）  ·  **2**：输入通道（乘客计数 + 光流强度）
 
 ## 核心特性
 
